@@ -8,7 +8,15 @@ import { Brand } from "./ui";
 
 const ICONS = [Wrench, Droplets, Gauge, ShieldCheck, Car, Sparkles];
 
-export default function Home({ session, onBook, onAuth, onDashboard, onExplore }) {
+export default function Home({
+  session,
+  onBook,
+  onAuth,
+  onDashboard,
+  onExplore,
+  theme = "light",
+  onToggleTheme,
+}) {
   const [services, setServices] = useState([]);
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
@@ -19,34 +27,69 @@ export default function Home({ session, onBook, onAuth, onDashboard, onExplore }
       .catch((err) => setError(err.message));
   }, []);
 
-  const go = (fn) => { setOpen(false); fn(); };
+  const go = (fn) => {
+    setOpen(false);
+    fn();
+  };
 
   return (
     <div className="site">
       <header className="site-nav">
         <Brand onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
+
         <nav className={open ? "open" : ""}>
           <a href="#services" onClick={() => setOpen(false)}>Services</a>
           <a href="#workshop" onClick={() => setOpen(false)}>Workshop</a>
           <a href="#process" onClick={() => setOpen(false)}>How it works</a>
+
+          <button
+            type="button"
+            className="ghost theme-toggle"
+            onClick={() => go(onToggleTheme)}
+            aria-label="Switch colour theme"
+          >
+            {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+          </button>
+
           {session
             ? <button type="button" className="ghost" onClick={() => go(onDashboard)}>Dashboard</button>
             : <button type="button" className="ghost" onClick={() => go(() => onAuth("login"))}>Sign in</button>}
-          <button type="button" className="primary" onClick={() => go(onBook)}>Book a Service</button>
+
+          <button type="button" className="primary" onClick={() => go(onBook)}>
+            Book a Service
+          </button>
         </nav>
-        <button type="button" className="icon-btn nav-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
+
+        <button
+          type="button"
+          className="icon-btn nav-toggle"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle navigation"
+        >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </header>
 
-      <section className="hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(8,18,36,.86) 8%, rgba(8,18,36,.42) 55%, rgba(8,18,36,.18)), url(${IMAGES.hero})` }}>
+      <section
+        className="hero"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(8,18,36,.86) 8%, rgba(8,18,36,.42) 55%, rgba(8,18,36,.18)), url(${IMAGES.hero})`,
+        }}
+      >
         <div className="hero-copy reveal">
           <p className="eyebrow light">Premium automotive care</p>
           <h1>Your Car Deserves the Best Care</h1>
-          <p>Book servicing, washing, engine work and brake inspections with verified mechanics. Track every job from appointment to handover.</p>
+          <p>
+            Book servicing, washing, engine work and brake inspections with verified mechanics.
+            Track every job from appointment to handover.
+          </p>
           <div className="hero-actions">
-            <button type="button" className="primary lg" onClick={onBook}>Book a Service <ArrowRight size={18} /></button>
-            <button type="button" className="ghost light lg" onClick={onExplore}>Explore Services</button>
+            <button type="button" className="primary lg" onClick={onBook}>
+              Book a Service <ArrowRight size={18} />
+            </button>
+            <button type="button" className="ghost light lg" onClick={onExplore}>
+              Explore Services
+            </button>
           </div>
         </div>
       </section>
@@ -57,13 +100,29 @@ export default function Home({ session, onBook, onAuth, onDashboard, onExplore }
           <h2>Services priced from the workshop</h2>
           <p>Cards below use active services from the DriveCare API, not placeholder prices.</p>
         </div>
-        {error && <p className="form-error">{error}. Sign in after the API is available to book live slots.</p>}
+
+        {error && (
+          <p className="form-error">
+            {error}. Sign in after the API is available to book live slots.
+          </p>
+        )}
+
         <div className="service-grid">
-          {(services.length ? services : SHOWCASE.map((item) => ({ serviceName: item.title, description: item.text, price: null }))).map((service, index) => {
+          {(services.length
+            ? services
+            : SHOWCASE.map((item) => ({
+                serviceName: item.title,
+                description: item.text,
+                price: null,
+              }))
+          ).map((service, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
               <article key={service.id || service.serviceName} className="service-card">
-                <div className="service-photo" style={{ backgroundImage: `url(${mediaForService(service.serviceName)})` }}>
+                <div
+                  className="service-photo"
+                  style={{ backgroundImage: `url(${mediaForService(service.serviceName)})` }}
+                >
                   <span className="service-icon"><Icon size={18} /></span>
                 </div>
                 <div className="service-body">
@@ -85,10 +144,25 @@ export default function Home({ session, onBook, onAuth, onDashboard, onExplore }
           <p className="eyebrow">The workshop</p>
           <h2>Care for every surface, system and journey</h2>
         </div>
+
         <div className="showcase-grid">
           {SHOWCASE.map((item) => (
             <article key={item.title} className="showcase-card">
-              <img src={item.image} alt={item.title} />
+              <img
+                src={item.title === "Premium Wash"
+                  ? "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=80"
+                  : item.image}
+                alt={item.title}
+                loading="lazy"
+                onError={(event) => {
+                  // If the remote Premium Wash photo fails, use a second car-wash photo.
+                  if (item.title === "Premium Wash" && !event.currentTarget.dataset.fallback) {
+                    event.currentTarget.dataset.fallback = "true";
+                    event.currentTarget.src =
+                      "https://images.unsplash.com/photo-1605164599901-5c5b9a4f6b1b?auto=format&fit=crop&w=1400&q=80";
+                  }
+                }}
+              />
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
@@ -103,6 +177,7 @@ export default function Home({ session, onBook, onAuth, onDashboard, onExplore }
           <p className="eyebrow">Simple flow</p>
           <h2>Book. Assign. Service. Track.</h2>
         </div>
+
         <div className="process-grid">
           {[
             ["01", "Choose a service", "Pick from live catalogue pricing and your garage vehicles."],

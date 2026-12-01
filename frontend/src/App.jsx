@@ -1,5 +1,4 @@
-import LandingPage from "./LandingPage";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Bell, Calendar, Car, ClipboardList, IndianRupee, LayoutDashboard, LogOut, Star, Users, Wrench,
 } from "lucide-react";
@@ -40,6 +39,22 @@ function AppShell() {
   const [afterAuth, setAfterAuth] = useState("dashboard");
   const [page, setPage] = useState("dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Load the saved theme, or use light mode by default.
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem("drivecare-theme");
+    return savedTheme === "dark" ? "dark" : "light";
+  });
+
+  // Apply the selected theme to the whole application and save it.
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("drivecare-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) => currentTheme === "light" ? "dark" : "light");
+  };
 
   const logout = () => {
     clearSession();
@@ -82,12 +97,22 @@ function AppShell() {
         onAuth={(mode) => openAuth(mode)}
         onDashboard={() => setView("portal")}
         onExplore={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
     );
   }
 
   if (!session) {
-    return <Auth mode={authMode} setMode={setAuthMode} onSuccess={onSuccess} onHome={() => setView("home")} afterAuth={afterAuth} />;
+    return (
+      <Auth
+        mode={authMode}
+        setMode={setAuthMode}
+        onSuccess={onSuccess}
+        onHome={() => setView("home")}
+        afterAuth={afterAuth}
+      />
+    );
   }
 
   const menus = MENUS[session.role] || MENUS.CUSTOMER;
@@ -98,13 +123,23 @@ function AppShell() {
   return (
     <div className="app-shell">
       <MobileBar title="DriveCare" onMenu={() => setMenuOpen(true)} onLogout={logout} />
-      {menuOpen && <button type="button" className="nav-scrim" aria-label="Close menu" onClick={() => setMenuOpen(false)} />}
+      {menuOpen && (
+        <button
+          type="button"
+          className="nav-scrim"
+          aria-label="Close menu"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <div className="sidebar-top">
           <Brand light onClick={() => { setView("home"); setMenuOpen(false); }} />
           <CloseMenu onClick={() => setMenuOpen(false)} />
         </div>
+
         <div className="role-label">{session.role} PORTAL</div>
+
         <nav>
           {menus.map((item) => {
             const Icon = item.icon;
@@ -121,16 +156,26 @@ function AppShell() {
             );
           })}
         </nav>
-        <button type="button" className="logout" onClick={logout}><LogOut size={16} /> Sign out</button>
+
+        <button type="button" className="logout" onClick={logout}>
+          <LogOut size={16} /> Sign out
+        </button>
       </aside>
+
       <main className="content">
         <header>
           <div>
             <p className="eyebrow">DRIVECARE / {session.role}</p>
             <h1>{title}</h1>
           </div>
+
           <div className="header-actions">
-            <button type="button" className="ghost" onClick={() => setView("home")}>Homepage</button>
+            <button type="button" className="ghost theme-toggle" onClick={toggleTheme}>
+              {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+            </button>
+            <button type="button" className="ghost" onClick={() => setView("home")}>
+              Homepage
+            </button>
             <div className="profile">
               <span>{session.name?.[0]?.toUpperCase()}</span>
               <div>
@@ -140,6 +185,7 @@ function AppShell() {
             </div>
           </div>
         </header>
+
         {session.role === "ADMIN" && <AdminPortal token={session.token} page={page} />}
         {session.role === "MECHANIC" && <MechanicPortal token={session.token} page={page} />}
         {session.role === "CUSTOMER" && <CustomerPortal token={session.token} page={page} go={setPage} />}
@@ -152,21 +198,15 @@ function SplashScreen() {
   return (
     <div className="splash-screen">
       <div className="splash-content">
-
         <div className="splash-logo">
-          <img
-            src="/drivecare-mark.svg"
-            alt="DriveCare Logo"
-          />
+          <img src="/drivecare-mark.svg" alt="DriveCare Logo" />
         </div>
 
         <h1>
           Drive<span>Care</span>
         </h1>
 
-        <p className="splash-tagline">
-          Your Journey, Our Responsibility
-        </p>
+        <p className="splash-tagline">Your Journey, Our Responsibility</p>
 
         <div className="splash-loader">
           <span></span>
@@ -174,15 +214,10 @@ function SplashScreen() {
           <span></span>
         </div>
 
-        <p className="splash-loading">
-          Preparing your experience...
-        </p>
-
+        <p className="splash-loading">Preparing your experience...</p>
       </div>
 
-      <div className="splash-footer">
-        PREMIUM VEHICLE CARE
-      </div>
+      <div className="splash-footer">PREMIUM VEHICLE CARE</div>
     </div>
   );
 }

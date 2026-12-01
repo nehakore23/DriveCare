@@ -140,6 +140,8 @@ export default function LandingPage({ onLogin, onRegister }) {
         <div className="benefit">
           <ShieldCheck/>
           <div>
+
+            
             <h3>Trusted Professionals</h3>
             <p>Experienced vehicle service experts.</p>
           </div>

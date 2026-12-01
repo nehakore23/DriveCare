@@ -194,9 +194,19 @@ a {
   box-shadow: var(--shadow);
 }
 
+
 .site {
-  background: #fff;
+  background: linear-gradient(180deg,
+      #e9f0ff 0%,
+      #f2edff 45%,
+      #e6f7fa 100%);
+  min-height: 100vh;
 }
+
+.section {
+  background: transparent;
+}
+
 
 .site-nav {
   position: sticky;
@@ -423,7 +433,7 @@ a {
   color: #fff;
 }
 
-.cta-band > div {
+.cta-band>div {
   display: flex;
   gap: 16px;
   align-items: center;
@@ -479,7 +489,7 @@ a {
   color: var(--orange);
 }
 
-.auth-copy > p:not(.eyebrow) {
+.auth-copy>p:not(.eyebrow) {
   max-width: 460px;
   color: var(--muted);
   font-size: 17px;
@@ -540,7 +550,7 @@ a {
   margin: 7px 0 20px;
 }
 
-.demo {
+/* .demo {
   margin-top: 18px;
   padding: 12px;
   border-radius: 12px;
@@ -548,7 +558,7 @@ a {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.65;
-}
+} */
 
 form {
   display: grid;
@@ -594,7 +604,7 @@ textarea {
 
 .form-grid .full,
 .form-grid .price-chip,
-.form-grid > button {
+.form-grid>button {
   grid-column: 1 / -1;
 }
 
@@ -744,7 +754,7 @@ textarea {
   border-radius: 14px;
 }
 
-.profile > span {
+.profile>span {
   display: grid;
   place-items: center;
   width: 34px;
@@ -1045,8 +1055,8 @@ tr:hover td {
   background-position: center;
 }
 
-.booking-card > .primary,
-.booking-card > .ghost {
+.booking-card>.primary,
+.booking-card>.ghost {
   z-index: 2;
 }
 
@@ -1377,6 +1387,7 @@ tr:hover td {
 }
 
 @media (max-width: 980px) {
+
   .process-grid,
   .split,
   .customer-dashboard-layout,
@@ -1469,6 +1480,7 @@ tr:hover td {
 }
 
 @media (max-width: 640px) {
+
   .form-grid,
   .list-row,
   .skeleton-grid {
@@ -1580,7 +1592,7 @@ body {
   letter-spacing: 2px;
 }
 
-.portal-banner {
+/* .portal-banner {
   height: 155px;
   border-radius: 15px;
   padding: 27px 32px;
@@ -1590,22 +1602,22 @@ body {
       center/cover;
   border: none;
   margin-bottom: 25px;
-}
+} */
 
-.portal-banner span {
+/* .portal-banner span {
   color: #ff9866;
-}
+} */
 
-.portal-banner b {
+/* .portal-banner b {
   color: white;
   font: 700 24px Outfit;
-}
+} */
 
-.banner-chip {
+/* .banner-chip {
   color: white !important;
   background: #ffffff19;
   border: 1px solid #ffffff45;
-}
+} */
 
 .stats {
   gap: 16px;
@@ -1710,7 +1722,7 @@ textarea:focus {
   border: 1px solid #ffd4d4;
 }
 
-.auth-back {
+/* .auth-back {
   margin-bottom: 18px;
   padding: 8px 0;
   background: transparent;
@@ -1721,7 +1733,7 @@ textarea:focus {
 
 .auth-back:hover {
   text-decoration: underline;
-}
+} */
 
 .customer-payment-summary .card {
   border-top: 3px solid #ff782e;
@@ -1759,14 +1771,14 @@ textarea:focus-visible {
     font-size: 25px;
   }
 
-  .portal-banner {
+  /* .portal-banner {
     height: 115px;
     padding: 17px;
   }
 
   .portal-banner b {
     font-size: 17px;
-  }
+  } */
 
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1806,11 +1818,9 @@ textarea:focus-visible {
   overflow: hidden;
 
   background:
-    radial-gradient(
-      circle at 50% 40%,
+    radial-gradient(circle at 50% 40%,
       rgba(255, 122, 26, 0.13),
-      transparent 35%
-    ),
+      transparent 35%),
     linear-gradient(135deg, #071526, #0b1f3a, #102b48);
 
   animation: splashAppear 0.7s ease;
@@ -1932,6 +1942,7 @@ textarea:focus-visible {
 }
 
 @keyframes logoFloat {
+
   0%,
   100% {
     transform: translateY(0);
@@ -1943,6 +1954,7 @@ textarea:focus-visible {
 }
 
 @keyframes loaderBounce {
+
   0%,
   80%,
   100% {
@@ -1980,6 +1992,7 @@ textarea:focus-visible {
 
 /* Service timeline: responsive vertical layout */
 @media (max-width: 640px) {
+
   .service-timeline,
   .service-timeline.compact {
     grid-template-columns: 1fr;
@@ -2131,17 +2144,383 @@ textarea:focus-visible {
       justify-content: center;
     }
   }
-    .vehicle-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 0;
-      min-width: 0;
-    }
-  
-    .vehicle-row img {
-      object-fit: contain !important;
-      object-position: center;
-      flex-shrink: 0;
-    }
+
+  .vehicle-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    min-width: 0;
+  }
+
+  .vehicle-row img {
+    object-fit: contain !important;
+    object-position: center;
+    flex-shrink: 0;
+  }
+}
+
+
+
+/* =====================================================
+   DRIVECARE LIGHT / DARK THEME
+   App theme is controlled by data-theme on the html tag.
+   Existing layout, booking and portal styles are preserved.
+===================================================== */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --theme-page: #f4f6fa;
+  --theme-surface: #ffffff;
+  --theme-surface-soft: #f7f9fc;
+  --theme-text: #172536;
+  --theme-muted: #778493;
+  --theme-border: #e3e8ee;
+  --theme-input: #ffffff;
+  --theme-hover: #f1f5f9;
+  --theme-nav: linear-gradient(110deg, #101c3a, #354b87, #6552a3, #247b91);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-page: #111827;
+  --theme-surface: #1f2937;
+  --theme-surface-soft: #273449;
+  --theme-text: #edf3fb;
+  --theme-muted: #aab7c7;
+  --theme-border: #3b4a5f;
+  --theme-input: #273449;
+  --theme-hover: #334155;
+  --theme-nav: linear-gradient(110deg, #101c3a, #354b87, #6552a3, #247b91);
+
+  /* Override the existing project variables used throughout styles.css. */
+  --white: #1f2937;
+  --grey: #111827;
+  --line: #3b4a5f;
+  --ink: #edf3fb;
+  --muted: #aab7c7;
+  --navy: #dce8f7;
+  --deep: #0b1220;
+  --bg: #111827;
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Main application backgrounds and text */
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] .site,
+html[data-theme="dark"] .app-shell,
+html[data-theme="dark"] .content {
+  background: var(--theme-page);
+  color: var(--theme-text);
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] .app-shell {
+  background: var(--theme-page);
+  color: var(--theme-text);
+}
+
+/* Homepage navbar */
+.site-nav {
+  background: var(--theme-nav);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.site-nav .logo,
+.site-nav a {
+  color: #ffffff;
+}
+
+.site-nav a:hover {
+  color: #ffd29a;
+}
+
+.site-nav .ghost,
+.site-nav .icon-btn {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.site-nav .ghost:hover,
+.site-nav .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Homepage sections and cards */
+html[data-theme="dark"] .site {
+  background: linear-gradient(180deg, #111827 0%, #172033 48%, #10232d 100%);
+}
+
+html[data-theme="dark"] .section-intro h2,
+html[data-theme="dark"] .service-body h3,
+html[data-theme="dark"] .process-card h3,
+html[data-theme="dark"] .cta-band h2,
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .site-footer .logo {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .section-intro p,
+html[data-theme="dark"] .service-body p,
+html[data-theme="dark"] .process-card p,
+html[data-theme="dark"] .site-footer p {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .process-card {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .service-meta b {
+  color: var(--theme-text);
+}
+
+/* Login and registration screen */
+html[data-theme="dark"] .auth-page {
+  background: linear-gradient(135deg, #111827, #172033);
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .auth-copy h1,
+html[data-theme="dark"] .auth-card h2 {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .auth-copy>p:not(.eyebrow),
+html[data-theme="dark"] .subtext {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .auth-trust span,
+html[data-theme="dark"] .auth-card,
+html[data-theme="dark"] .auth-tabs,
+html[data-theme="dark"] .auth-tabs button.active {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .auth-tabs button {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] label {
+  color: #d5dfeb;
+}
+
+/* Dashboard surfaces */
+html[data-theme="dark"] .content header h1,
+html[data-theme="dark"] .section-head h2,
+html[data-theme="dark"] .stat b,
+html[data-theme="dark"] .metric b,
+html[data-theme="dark"] .summary-total,
+html[data-theme="dark"] .summary-row b,
+html[data-theme="dark"] .booking-card h3,
+html[data-theme="dark"] .tracked-label,
+html[data-theme="dark"] .empty b,
+html[data-theme="dark"] .modal h3 {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .profile,
+html[data-theme="dark"] .booking-card,
+html[data-theme="dark"] .list-row,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .search-field,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .empty {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .profile b,
+html[data-theme="dark"] .booking-card p,
+html[data-theme="dark"] .booking-card small,
+html[data-theme="dark"] .list-row p,
+html[data-theme="dark"] .list-row span,
+html[data-theme="dark"] .vehicle-row span,
+html[data-theme="dark"] .summary-row,
+html[data-theme="dark"] .summary-caption,
+html[data-theme="dark"] .metric span,
+html[data-theme="dark"] .vehicle-facts,
+html[data-theme="dark"] .modal p {
+  color: var(--theme-muted);
+}
+
+/* Form fields */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: var(--theme-input);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .search-field input {
+  background: transparent;
+}
+
+/* Tables */
+html[data-theme="dark"] th {
+  background: #273449;
+  color: #c4d0df;
+}
+
+html[data-theme="dark"] td {
+  color: var(--theme-text);
+  border-bottom-color: var(--theme-border);
+}
+
+html[data-theme="dark"] tr:hover td {
+  background: #273449;
+}
+
+/* Smaller dashboard elements */
+html[data-theme="dark"] .mobile-bar {
+  background: #1f2937;
+  color: var(--theme-text);
+  border-bottom-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .mobile-bar .ghost,
+html[data-theme="dark"] .content .ghost {
+  background: #273449;
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .metric {
+  background: var(--theme-surface-soft);
+}
+
+html[data-theme="dark"] .notes {
+  background: #3a3028;
+  color: #ffd8b5;
+}
+
+html[data-theme="dark"] .price-chip {
+  background: #3a3028;
+  color: #ffe0c5;
+}
+
+html[data-theme="dark"] .confirm-banner {
+  background: #173b31;
+  color: #b9f2d6;
+}
+
+html[data-theme="dark"] .service-timeline .timeline-marker {
+  background: #273449;
+  border-color: #475569;
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .service-timeline li.active {
+  color: #ff9b63;
+}
+
+html[data-theme="dark"] .service-timeline li.active .timeline-marker {
+  background: #3a3028;
+}
+
+html[data-theme="dark"] .skeleton {
+  background: linear-gradient(90deg, #273449, #334155, #273449);
+}
+
+/* Keep the sidebar intentionally dark in both themes. */
+.sidebar {
+  background: linear-gradient(180deg, #101c2c, #091525);
+}
+
+/* Mobile navigation dropdown */
+@media (max-width: 980px) {
+  .site-nav nav {
+    background: var(--theme-nav);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .site-nav nav a {
+    color: #ffffff;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-nav .theme-toggle {
+    justify-content: center;
+  }
+}
+
+
+/* =====================================================
+   DARK THEME FIX — WORKSHOP SHOWCASE + FINAL CTA
+   These cards previously inherited the light --navy colour
+   while keeping white text, which caused poor contrast.
+===================================================== */
+
+html[data-theme="dark"] .showcase-card {
+  background: linear-gradient(145deg, #26364d 0%, #1c2a3d 100%);
+  color: #f1f5f9;
+  border: 1px solid #40516a;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="dark"] .showcase-card img {
+  filter: brightness(0.82);
+}
+
+html[data-theme="dark"] .showcase-card h3 {
+  color: #f8fafc;
+  margin: 0;
+}
+
+html[data-theme="dark"] .showcase-card p {
+  color: #c3cfdd;
+}
+
+html[data-theme="dark"] .cta-band {
+  background: linear-gradient(120deg, #263b59 0%, #172b43 55%, #123746 100%);
+  color: #f8fafc;
+  border: 1px solid #405875;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="dark"] .cta-band>div>svg {
+  color: #8ed9e8;
+  flex-shrink: 0;
+}
+
+html[data-theme="dark"] .cta-band h2 {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .cta-band p {
+  color: #c7d5e4;
+}
+
+html[data-theme="dark"] .section {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .showcase-card,
+html[data-theme="dark"] .cta-band {
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
