@@ -655,28 +655,115 @@ function AdminMechanics({ token, mechanics, reload }) {
 }
 
 function AdminServices({ token, services, reload }) {
-  const { toast } = useFeedback();
-  const [form, setForm] = useState({ serviceName: "", description: "", price: "" });
+  const { toast, confirm } = useFeedback();
+
+  const [form, setForm] = useState({
+    serviceName: "",
+    description: "",
+    price: "",
+  });
+
   const submit = async (e) => {
     e.preventDefault();
+
     try {
-      await api("/api/admin/services", { method: "POST", token, body: { ...form, price: Number(form.price), status: true } });
-      setForm({ serviceName: "", description: "", price: "" });
+      await api("/api/admin/services", {
+        method: "POST",
+        token,
+        body: {
+          ...form,
+          price: Number(form.price),
+          status: true,
+        },
+      });
+
+      setForm({
+        serviceName: "",
+        description: "",
+        price: "",
+      });
+
       toast("Service added to the catalogue.");
       reload();
     } catch (err) {
       toast(err.message, "error");
     }
   };
+
+  const deactivateService = async (service) => {
+    const ok = await confirm({
+      title: "Deactivate service",
+      message: `Are you sure you want to deactivate "${service.serviceName}"? Customers will no longer see this service.`,
+      confirmLabel: "Deactivate",
+      danger: true,
+    });
+
+    if (!ok) return;
+
+    try {
+      await api(`/api/admin/services/${service.id}`, {
+        method: "DELETE",
+        token,
+      });
+
+      toast("Service deactivated successfully.");
+      reload();
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  };
+
   return (
     <>
       <Card>
         <Section title="Add service" />
-        <Form fields={[["serviceName", "Service name"], ["description", "Description"], ["price", "Price (₹)", "number"]]} form={form} setForm={setForm} onSubmit={submit} button="Add service" />
+
+        <Form
+          fields={[
+            ["serviceName", "Service name"],
+            ["description", "Description"],
+            ["price", "Price (₹)", "number"],
+          ]}
+          form={form}
+          setForm={setForm}
+          onSubmit={submit}
+          button="Add service"
+        />
       </Card>
-      <List title="Available services" items={services} render={(service) => (
-        <><b>{service.serviceName}</b><span>{service.description}</span><strong>{rupees(service.price)}</strong></>
-      )} />
+
+      <List
+        title="Service catalogue"
+        text="Manage active and inactive vehicle services."
+        items={services}
+        render={(service) => (
+          <>
+            <div>
+              <b>{service.serviceName}</b>
+
+              <span>{service.description}</span>
+
+              <strong>{rupees(service.price)}</strong>
+
+              <span>
+                Status:{" "}
+                <b style={{ color: service.status ? "green" : "red" }}>
+                  {service.status ? "Active" : "Inactive"}
+                </b>
+              </span>
+            </div>
+
+            {service.status && (
+              <button
+                type="button"
+                className="danger"
+                onClick={() => deactivateService(service)}
+              >
+                Deactivate
+              </button>
+            )}
+          </>
+        )}
+      />
     </>
   );
 }
