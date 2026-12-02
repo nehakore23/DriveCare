@@ -713,6 +713,28 @@ function AdminServices({ token, services, reload }) {
     }
   };
 
+  const activateService = async (service) => {
+    const ok = await confirm({
+      title: "Activate service",
+      message: `Are you sure you want to activate "${service.serviceName}"? Customers will be able to see and book this service again.`,
+      confirmLabel: "Activate",
+    });
+
+    if (!ok) return;
+
+    try {
+      await api(`/api/admin/services/${service.id}/activate`, {
+        method: "PUT",
+        token,
+      });
+
+      toast("Service activated successfully.");
+      reload();
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  };
+
   return (
     <>
       <Card>
@@ -736,32 +758,48 @@ function AdminServices({ token, services, reload }) {
         text="Manage active and inactive vehicle services."
         items={services}
         render={(service) => (
-          <>
-            <div>
-              <b>{service.serviceName}</b>
+          <div className="service-row-content">
+            <div className="service-info">
+              <div className="service-name">
+                <b>{service.serviceName}</b>
+              </div>
 
-              <span>{service.description}</span>
+              <div className="service-description">
+                {service.description || "No description available"}
+              </div>
 
-              <strong>{rupees(service.price)}</strong>
+              <div className="service-price">
+                <strong>{rupees(service.price)}</strong>
+              </div>
 
-              <span>
-                Status:{" "}
-                <b style={{ color: service.status ? "green" : "red" }}>
+              <div className="service-status">
+                <span>Status</span>
+                <b className={service.status ? "active-status" : "inactive-status"}>
                   {service.status ? "Active" : "Inactive"}
                 </b>
-              </span>
+              </div>
             </div>
 
-            {service.status && (
-              <button
-                type="button"
-                className="danger"
-                onClick={() => deactivateService(service)}
-              >
-                Deactivate
-              </button>
-            )}
-          </>
+            <div className="service-action">
+              {service.status ? (
+                <button
+                  type="button"
+                  className="danger service-action-btn"
+                  onClick={() => deactivateService(service)}
+                >
+                  Deactivate
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="primary service-action-btn"
+                  onClick={() => activateService(service)}
+                >
+                  Activate
+                </button>
+              )}
+            </div>
+          </div>
         )}
       />
     </>

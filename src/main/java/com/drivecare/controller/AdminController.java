@@ -162,4 +162,8 @@ public class AdminController {
     public Service deactivateService(@PathVariable Long id) {
         return serviceService.deactivateService(id);
     }
+    @PutMapping("/services/{id}/activate")
+    public Service activateService(@PathVariable Long id) {
+        return serviceService.activateService(id);
+    }
 }

@@ -75,4 +75,16 @@ public class ServiceService {
 
         return serviceRepository.save(service);
     }
+    public Service activateService(Long id) {
+
+        Service service = getServiceById(id);
+
+        if (service.isStatus()) {
+            throw new ApiException("Service is already active");
+        }
+
+        service.setStatus(true);
+
+        return serviceRepository.save(service);
+    }
 }
