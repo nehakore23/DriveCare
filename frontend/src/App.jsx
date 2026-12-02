@@ -32,46 +32,13 @@ const MENUS = {
   ],
 };
 
-function getRoute() {
-  const path = window.location.pathname;
-  const search = window.location.search;
-
-  if (path === "/forgot-password") return { view: "auth", mode: "forgot" };
-  if (path === "/reset-password") return { view: "auth", mode: "reset", search };
-  if (path === "/register") return { view: "auth", mode: "register" };
-  if (path === "/mechanic-login") return { view: "auth", mode: "mechanic" };
-  if (path === "/login") return { view: "auth", mode: "login" };
-  if (path === "/home") return { view: "home", mode: "login" };
-  return { view: "home", mode: "login" };
-}
-
-function routeForPortal(role, page) {
-  const prefix = role === "ADMIN" ? "/admin" : role === "MECHANIC" ? "/mechanic" : "/customer";
-  return `${prefix}/${page || "dashboard"}`;
-}
-
-function pageFromPath(path) {
-  const parts = path.split("/").filter(Boolean);
-  if (parts.length >= 2 && ["admin", "customer", "mechanic"].includes(parts[0])) {
-    return parts[1] || "dashboard";
-  }
-  return "dashboard";
-}
-
 function AppShell() {
   const [session, setSession] = useState(getSession());
-  const initialRoute = getRoute();
-  const [view, setView] = useState(initialRoute.view === "home" ? "home" : session ? "portal" : initialRoute.view);
-  const [authMode, setAuthMode] = useState(session ? "login" : initialRoute.mode);
+  const [view, setView] = useState(session ? "portal" : "home");
+  const [authMode, setAuthMode] = useState("login");
   const [afterAuth, setAfterAuth] = useState("dashboard");
-  const [page, setPage] = useState(pageFromPath(window.location.pathname));
+  const [page, setPage] = useState("dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    if (!session && window.location.pathname === "/") {
-      window.history.replaceState({}, "", "/home");
-    }
-  }, [session]);
 
   // Load the saved theme, or use light mode by default.
   const [theme, setTheme] = useState(() => {
@@ -85,30 +52,6 @@ function AppShell() {
     localStorage.setItem("drivecare-theme", theme);
   }, [theme]);
 
-  useEffect(() => {
-    const handlePopState = () => {
-      const route = getRoute();
-      if (route.view === "auth") {
-        setView("auth");
-        setAuthMode(route.mode);
-      } else if (getSession() && window.location.pathname.startsWith("/" + getSession().role.toLowerCase())) {
-        setView("portal");
-        setPage(pageFromPath(window.location.pathname));
-      } else if (!getSession()) {
-        setView("home");
-      }
-    };
-
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
-  const navigate = (path) => {
-    if (window.location.pathname + window.location.search !== path) {
-      window.history.pushState({}, "", path);
-    }
-  };
-
   const toggleTheme = () => {
     setTheme((currentTheme) => currentTheme === "light" ? "dark" : "light");
   };
@@ -118,31 +61,25 @@ function AppShell() {
     setSession(null);
     setView("home");
     setPage("dashboard");
-    navigate("/home");
   };
 
   const onSuccess = (data, nextPage = "dashboard") => {
     saveSession(data);
     setSession(data);
-    const next = data.role === "CUSTOMER" ? nextPage : "dashboard";
-    setPage(next);
+    setPage(data.role === "CUSTOMER" ? nextPage : "dashboard");
     setView("portal");
-    navigate(routeForPortal(data.role, next));
   };
 
   const openAuth = (mode = "login", next = "dashboard") => {
     setAuthMode(mode);
     setAfterAuth(next);
     setView("auth");
-    const path = mode === "register" ? "/register" : mode === "mechanic" ? "/mechanic-login" : mode === "forgot" ? "/forgot-password" : "/login";
-    navigate(path);
   };
 
   const book = () => {
     if (session?.role === "CUSTOMER") {
       setPage("booking");
       setView("portal");
-      navigate(routeForPortal(session.role, "booking"));
       return;
     }
     if (session) {
@@ -158,7 +95,7 @@ function AppShell() {
         session={session}
         onBook={book}
         onAuth={(mode) => openAuth(mode)}
-        onDashboard={() => { setView("portal"); navigate(routeForPortal(session.role, page)); }}
+        onDashboard={() => setView("portal")}
         onExplore={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -172,12 +109,8 @@ function AppShell() {
         mode={authMode}
         setMode={setAuthMode}
         onSuccess={onSuccess}
-        onHome={() => { setView("home"); navigate("/home"); }}
+        onHome={() => setView("home")}
         afterAuth={afterAuth}
-        onNavigate={(mode) => {
-          const path = mode === "register" ? "/register" : mode === "mechanic" ? "/mechanic-login" : mode === "forgot" ? "/forgot-password" : mode === "reset" ? `/reset-password${window.location.search}` : "/login";
-          navigate(path);
-        }}
       />
     );
   }
@@ -201,7 +134,7 @@ function AppShell() {
 
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <div className="sidebar-top">
-          <Brand light onClick={() => { setView("home"); navigate("/home"); setMenuOpen(false); }} />
+          <Brand light onClick={() => { setView("home"); setMenuOpen(false); }} />
           <CloseMenu onClick={() => setMenuOpen(false)} />
         </div>
 
@@ -215,7 +148,7 @@ function AppShell() {
                 key={item.id}
                 type="button"
                 className={page === item.id ? "nav-active" : ""}
-                onClick={() => { setPage(item.id); navigate(routeForPortal(session.role, item.id)); setMenuOpen(false); }}
+                onClick={() => { setPage(item.id); setMenuOpen(false); }}
               >
                 <i><Icon size={16} /></i>
                 {item.label}
@@ -240,7 +173,7 @@ function AppShell() {
             <button type="button" className="ghost theme-toggle" onClick={toggleTheme}>
               {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
             </button>
-            <button type="button" className="ghost" onClick={() => { setView("home"); navigate("/home"); }}>
+            <button type="button" className="ghost" onClick={() => setView("home")}>
               Homepage
             </button>
             <div className="profile">
@@ -255,16 +188,7 @@ function AppShell() {
 
         {session.role === "ADMIN" && <AdminPortal token={session.token} page={page} />}
         {session.role === "MECHANIC" && <MechanicPortal token={session.token} page={page} />}
-        {session.role === "CUSTOMER" && (
-          <CustomerPortal
-            token={session.token}
-            page={page}
-            go={(nextPage) => {
-              setPage(nextPage);
-              navigate(routeForPortal(session.role, nextPage));
-            }}
-          />
-        )}
+        {session.role === "CUSTOMER" && <CustomerPortal token={session.token} page={page} go={setPage} />}
       </main>
     </div>
   );

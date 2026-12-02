@@ -517,92 +517,6 @@ a {
 
 .auth-card {
   backdrop-filter: blur(16px);
-  width: min(100%, 440px);
-}
-
-.auth-special-head {
-  margin-bottom: 20px;
-}
-
-.auth-special-head h2 {
-  margin: 12px 0 4px;
-}
-
-.auth-icon {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  color: var(--orange-deep);
-  background: #fff3e8;
-  border: 1px solid #ffd9bf;
-}
-
-.password-wrap {
-  position: relative;
-}
-
-.password-wrap input {
-  padding-right: 46px;
-}
-
-.password-toggle {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  background: transparent;
-  border-radius: 8px;
-}
-
-.password-toggle:hover {
-  color: var(--orange-deep);
-  background: #fff3e8;
-}
-
-.forgot-link {
-  display: block;
-  margin: 14px auto 0;
-  padding: 0;
-  background: transparent;
-  color: var(--orange-deep);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.forgot-link:hover,
-.link-button:hover {
-  text-decoration: underline;
-}
-
-.auth-back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  margin-top: 16px;
-}
-
-.form-success {
-  margin: 0 0 14px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #eefbf3;
-  color: #217344;
-  font-size: 13px;
-  line-height: 1.5;
-  border: 1px solid #ccebd7;
-}
-
-.auth-submit {
-  min-height: 46px;
 }
 
 .auth-tabs {
@@ -1079,6 +993,122 @@ tr:hover td {
   margin: 0;
   color: #546f88;
   font-size: 13px;
+}
+
+
+/* Service catalogue layout */
+.service-row-content {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+}
+
+.service-info {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) minmax(220px, 2fr) minmax(90px, 0.7fr) minmax(100px, 0.8fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.service-name b {
+  display: block;
+  color: var(--navy);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.service-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  min-width: 0;
+}
+
+.service-price strong {
+  color: var(--navy);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.service-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.service-status span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.service-status b {
+  font-size: 13px;
+}
+
+.active-status {
+  color: #168653;
+}
+
+.inactive-status {
+  color: #c13b3b;
+}
+
+.service-action {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 145px;
+}
+
+.service-action-btn {
+  min-width: 145px;
+  padding: 11px 20px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .service-info {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+  }
+
+  .service-action {
+    min-width: 130px;
+  }
+
+  .service-action-btn {
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 650px) {
+  .service-row-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .service-info {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .service-name b {
+    white-space: normal;
+  }
+
+  .service-action {
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
+  .service-action-btn {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .booking-card {
@@ -2609,40 +2639,4 @@ html[data-theme="dark"] .section {
 html[data-theme="dark"] .showcase-card,
 html[data-theme="dark"] .cta-band {
   transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-@media (max-width: 900px) {
-  .auth-page {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 32px 20px 44px;
-    align-items: start;
-  }
-
-  .auth-photo {
-    display: none;
-  }
-
-  .auth-copy {
-    max-width: 680px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .auth-copy .logo {
-    justify-content: center;
-  }
-
-  .auth-copy>p:not(.eyebrow) {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .auth-trust {
-    justify-content: center;
-  }
-
-  .auth-card {
-    margin: 0 auto;
-  }
 }
