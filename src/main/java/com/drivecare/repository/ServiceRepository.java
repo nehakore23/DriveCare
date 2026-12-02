@@ -9,5 +9,5 @@ public interface ServiceRepository extends JpaRepository<Service, Long> {
 
     List<Service> findByStatusTrue();
 
-    boolean existsByServiceName(String serviceName);
+    boolean existsByServiceNameAndStatusTrue(String serviceName);
 }

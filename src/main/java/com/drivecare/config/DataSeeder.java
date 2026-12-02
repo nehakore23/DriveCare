@@ -69,7 +69,7 @@ public class DataSeeder implements CommandLineRunner {
     }
 
     private void addService(String name, String description, String price) {
-        if (serviceRepository.existsByServiceName(name)) {
+    	if (serviceRepository.existsByServiceNameAndStatusTrue(name)) {
             return;
         }
         Service service = new Service();

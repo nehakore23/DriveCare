@@ -1,6 +1,7 @@
 package com.drivecare.controller;
 
 import com.drivecare.dto.AssignMechanicRequest;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import com.drivecare.dto.BookingResponse;
 import com.drivecare.dto.MechanicRequest;
 import com.drivecare.entity.Mechanic;
@@ -156,5 +157,9 @@ public class AdminController {
     @GetMapping("/reviews")
     public List<Review> reviews() {
         return reviewService.getAllReviews();
+    }
+    @DeleteMapping("/services/{id}")
+    public Service deactivateService(@PathVariable Long id) {
+        return serviceService.deactivateService(id);
     }
 }
