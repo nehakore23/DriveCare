@@ -31,6 +31,13 @@ public class User {
 
     private boolean status = true;
 
+    @JsonIgnore
+    @Column(length = 100)
+    private String resetToken;
+
+    @JsonIgnore
+    private java.time.LocalDateTime resetTokenExpiry;
+
 
     public User() {
     }
@@ -108,5 +115,22 @@ public class User {
 
     public void setStatus(boolean status) {
         this.status = status;
+    }
+
+
+    public String getResetToken() {
+        return resetToken;
+    }
+
+    public void setResetToken(String resetToken) {
+        this.resetToken = resetToken;
+    }
+
+    public java.time.LocalDateTime getResetTokenExpiry() {
+        return resetTokenExpiry;
+    }
+
+    public void setResetTokenExpiry(java.time.LocalDateTime resetTokenExpiry) {
+        this.resetTokenExpiry = resetTokenExpiry;
     }
 }

@@ -9,8 +9,13 @@ import com.drivecare.exception.ApiException;
 import com.drivecare.repository.UserRepository;
 import com.drivecare.security.JwtService;
 import org.springframework.http.HttpStatus;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Service
 public class AuthService {
@@ -18,14 +23,17 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final JavaMailSender mailSender;
 
     public AuthService(UserRepository userRepository,
                        PasswordEncoder passwordEncoder,
-                       JwtService jwtService) {
+                       JwtService jwtService,
+                       JavaMailSender mailSender) {
 
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.mailSender = mailSender;
     }
 
     public User register(RegisterRequest request) {
@@ -65,4 +73,55 @@ public class AuthService {
         String token = jwtService.generateToken(user.getEmail(), user.getRole().name());
         return new LoginResponse(token, user.getRole().name(), user.getName(), user.getId());
     }
+
+    public void forgotPassword(String email) {
+        if (email == null || email.isBlank()) {
+            throw new ApiException("Email is required");
+        }
+
+        userRepository.findByEmail(email.trim().toLowerCase()).ifPresent(user -> {
+            String token = UUID.randomUUID().toString();
+            user.setResetToken(token);
+            user.setResetTokenExpiry(LocalDateTime.now().plusMinutes(15));
+            userRepository.save(user);
+
+            String resetLink = "http://localhost:5173/reset-password?token=" + token;
+
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setTo(user.getEmail());
+            message.setSubject("DriveCare - Password Reset");
+            message.setText(
+                    "Hello " + user.getName() + ",\n\n" +
+                    "We received a request to reset your DriveCare password.\n\n" +
+                    "Click the link below to create a new password:\n" +
+                    resetLink + "\n\n" +
+                    "This link will expire in 15 minutes.\n\n" +
+                    "If you did not request this, you can ignore this email.\n\n" +
+                    "Regards,\nDriveCare Team"
+            );
+            mailSender.send(message);
+        });
+    }
+
+    public void resetPassword(String token, String newPassword) {
+        if (token == null || token.isBlank()) {
+            throw new ApiException("Invalid reset token", HttpStatus.BAD_REQUEST);
+        }
+        if (newPassword == null || newPassword.length() < 6) {
+            throw new ApiException("Password must be at least 6 characters");
+        }
+
+        User user = userRepository.findByResetToken(token)
+                .orElseThrow(() -> new ApiException("Invalid or expired reset link", HttpStatus.BAD_REQUEST));
+
+        if (user.getResetTokenExpiry() == null || user.getResetTokenExpiry().isBefore(LocalDateTime.now())) {
+            throw new ApiException("Invalid or expired reset link", HttpStatus.BAD_REQUEST);
+        }
+
+        user.setPassword(passwordEncoder.encode(newPassword));
+        user.setResetToken(null);
+        user.setResetTokenExpiry(null);
+        userRepository.save(user);
+    }
+
 }

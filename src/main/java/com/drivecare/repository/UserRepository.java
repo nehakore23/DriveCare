@@ -16,4 +16,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findByRole(Role role);
 
     long countByRole(Role role);
+
+    Optional<User> findByResetToken(String resetToken);
 }
