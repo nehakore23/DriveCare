@@ -1,6 +1,6 @@
 HELP.md
 target/
-.mvn/wrapper/maven-wrapper.jar
+backend/.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
@@ -31,3 +31,17 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Eclipse workspace
+.metadata/
+
+# Runtime uploaded files
+**/uploads/
+
+# Frontend generated files
+frontend/node_modules/
+frontend/dist/
+
+# Environment secrets
+.env
+.env.*
