@@ -206,8 +206,42 @@ export default function Home({
       </section>
 
       <footer className="site-footer">
-        <Brand />
-        <p>Vehicle service and booking platform. JWT-secured customer, admin and mechanic portals.</p>
+        <div className="site-footer-grid">
+          <div className="site-footer-brand">
+            <Brand onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
+            <p>
+              Your trusted vehicle care companion. Book services, connect with mechanics
+              and track your vehicle's service journey in one place.
+            </p>
+          </div>
+
+          <div className="site-footer-links">
+            <h3>Explore</h3>
+            <a href="#services">Our Services</a>
+            <a href="#workshop">Why DriveCare</a>
+            <a href="#process">How It Works</a>
+          </div>
+
+          <div className="site-footer-links">
+            <h3>Your Account</h3>
+            <button type="button" onClick={() => onAuth("login")}>Customer Login</button>
+            <button type="button" onClick={() => onAuth("register")}>Create Account</button>
+            <button type="button" onClick={() => onAuth("mechanic")}>Mechanic Login</button>
+          </div>
+
+          <div className="site-footer-contact">
+            <h3>Get Started</h3>
+            <p>Need vehicle maintenance? Book your service with DriveCare today.</p>
+            <button type="button" className="primary" onClick={onBook}>
+              Book a Service <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+
+        <div className="site-footer-bottom">
+          <span>© {new Date().getFullYear()} DriveCare. All rights reserved.</span>
+          <span>Smart vehicle care. Better journeys.</span>
+        </div>
       </footer>
     </div>
   );
